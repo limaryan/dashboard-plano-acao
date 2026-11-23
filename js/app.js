@@ -230,13 +230,22 @@
   }
 
   function presentationDashboard(){
-    return `<div class="presentation-report" id="presentationReport"><div class="presentation-report-head"><div><h1>${esc(state.presentationTitle)}</h1><p>${esc(state.presentationSubtitle)}</p></div><div class="presentation-report-meta"><b>${state.presentationGroups.length} grupos</b><span>Atualizado em ${dateBR(state.date)}</span><div class="presentation-report-actions"><button class="presentation-edit-btn" type="button" data-presentation-edit="1">Editar</button><button class="presentation-png-btn" type="button" data-export-png="1">Baixar PNG</button></div></div></div><div class="presentation-grid">${state.presentationGroups.map((g,gi)=>`<section class="presentation-group-card"><div class="presentation-group-head"><div><h2>${esc(g.name).toUpperCase()}</h2><strong>${dateBR(g.date)}</strong></div><span>GRUPO ${gi+1}</span></div><div class="presentation-table-head"><span>SETORES</span><span>HORÁRIO</span></div><div class="presentation-rows">${g.sectors.map(x=>`<div class="presentation-row"><span>${esc(x.name)}</span><b>${esc(x.start)} - ${esc(x.end)}</b></div>`).join('')}</div></section>`).join('')}</div></div>`;
+    const edit=presentationEditing;
+    return `<div class="presentation-report ${edit?'inline-editing':''}" id="presentationReport">
+      <div class="presentation-report-head"><div><h1>${edit?`<input class="inline-title-input" data-p-title value="${esc(state.presentationTitle)}" aria-label="Título da apresentação">`:esc(state.presentationTitle)}</h1><p>${edit?`<input class="inline-subtitle-input" data-p-subtitle value="${esc(state.presentationSubtitle)}" aria-label="Subtítulo">`:esc(state.presentationSubtitle)}</p></div>
+      <div class="presentation-report-meta"><b>${state.presentationGroups.length} grupos</b><span>Atualizado em ${dateBR(state.date)}</span><div class="presentation-report-actions">${edit?'<button type="button" data-p-add-group>+ Adicionar grupo</button><button class="presentation-edit-btn" type="button" data-p-save>Salvar</button>':'<button class="presentation-edit-btn" type="button" data-p-edit>Editar</button>'}<button class="presentation-png-btn" type="button" data-export-png="1">Baixar PNG</button></div></div></div>
+      <div class="presentation-grid">${state.presentationGroups.map((g,gi)=>`<section class="presentation-group-card" data-p-group="${gi}">
+        <div class="presentation-group-head"><div>${edit?`<input class="inline-group-name" data-p-group-name="${gi}" value="${esc(g.name)}" aria-label="Nome do grupo"><input class="inline-group-date" type="date" data-p-group-date="${gi}" value="${esc(g.date)}" aria-label="Data do grupo">`:`<h2>${esc(g.name).toUpperCase()}</h2><strong>${dateBR(g.date)}</strong>`}</div><span>${edit?`<span class="inline-drag-handle" draggable="true" data-drag-group="${gi}" title="Arraste para reorganizar o grupo">⠿</span>`:`GRUPO ${gi+1}`}</span></div>
+        <div class="presentation-table-head"><span>SETORES</span><span>HORÁRIO</span></div><div class="presentation-rows">${g.sectors.map((x,si)=>`<div class="presentation-row ${edit?'inline-sector-row':''}" data-p-sector="${gi}:${si}">${edit?`<span class="inline-drag-handle sector-drag-handle" draggable="true" data-drag-sector="${gi}:${si}" title="Arraste para reorganizar o setor">⠿</span><input class="inline-sector-name" data-p-sector-name="${gi}:${si}" value="${esc(x.name)}" aria-label="Nome do setor"><div class="inline-time-fields"><input type="time" data-p-sector-start="${gi}:${si}" value="${esc(x.start)}"><input type="time" data-p-sector-end="${gi}:${si}" value="${esc(x.end)}"></div><button class="inline-delete" type="button" data-p-delete-sector="${gi}:${si}" title="Excluir setor">×</button>`:`<span>${esc(x.name)}</span><b>${esc(x.start)} - ${esc(x.end)}</b>`}</div>`).join('')}</div>
+        ${edit?`<div class="inline-group-footer"><button type="button" data-p-add-sector="${gi}">+ Adicionar setor</button><button type="button" class="inline-delete-group" data-p-delete-group="${gi}">Excluir grupo</button></div>`:''}
+      </section>`).join('')}</div></div>`;
   }
   function render(){document.body.classList.toggle('view-presentation-results',view==='apresentacao');dashboard.innerHTML=view==='mensal'?monthly():view==='consolidado'?consolidated():view==='sgdiretoria'?sgDiretoria():view==='custos'?costDashboard():view==='apresentacao'?presentationDashboard():automaticDashboard();save()}
   function bindText(id,key){$(id).addEventListener('input',e=>{state[key]=e.target.value;render()})}
 
   async function exportPresentationPNG(){
     if(view!=='apresentacao')return;
+    if(presentationEditing){alert('Salve a edição antes de baixar o PNG.');return;}
     const errors=[];
     state.presentationGroups.forEach((g,gi)=>{
       if(!g.date)errors.push(`Grupo ${gi+1}: informe a data.`);
@@ -322,9 +331,9 @@
     costEditor.hidden=!(view==='custos');
     costTextEditor.hidden=!(view==='custos');
     costTitleLabel.hidden=!(view==='custos');
-    const showPEdit=isP&&presentationEditing;
-    presentationEditor.hidden=!showPEdit;
-    presentationTextEditor.hidden=!showPEdit;
+    const showPEdit=false;
+    presentationEditor.hidden=true;
+    presentationTextEditor.hidden=true;
     automaticEditor.hidden=!isA;
     automaticTextEditor.hidden=!isA;
     commonHeaderEditor.hidden=isP||isA;
@@ -332,8 +341,7 @@
     const appLayout=document.getElementById('app');
     const storedEditorWidth=parseInt(localStorage.getItem('dashboardEditorWidth')||'560',10);
     const editorWidth=(storedEditorWidth>=420&&storedEditorWidth<=800)?storedEditorWidth:560;
-    if(isP&&!presentationEditing){document.body.classList.add('sidebar-collapsed');appLayout.style.gridTemplateColumns='0px minmax(0,1fr)';}
-    if(isP&&presentationEditing){document.body.classList.remove('sidebar-collapsed');appLayout.style.gridTemplateColumns=`${editorWidth}px minmax(0,1fr)`;}
+    if(isP){document.body.classList.add('sidebar-collapsed');appLayout.style.gridTemplateColumns='0px minmax(0,1fr)';}
     if(isA){document.body.classList.remove('sidebar-collapsed');appLayout.style.gridTemplateColumns=`${editorWidth}px minmax(0,1fr)`;}
     if(isP&&!presentationEditing){
       presentationTitleInput.value=state.presentationTitle;
@@ -376,7 +384,12 @@
     savePresentation.onclick=()=>{save();presentationEditing=false;renderPresentationControls();document.body.classList.add('sidebar-collapsed');render()};
     document.addEventListener('click',e=>{
       if(e.target.dataset.exportPng!==undefined){exportPresentationPNG();return}
-      if(e.target.dataset.presentationEdit!==undefined){presentationEditing=true;renderPresentationControls();document.body.classList.remove('sidebar-collapsed');renderEditors();render();const ed=document.querySelector('.editor');if(ed)ed.scrollTo({top:0,behavior:'smooth'});return}
+      if(e.target.closest('[data-p-edit]')){presentationEditing=true;render();return}
+      if(e.target.closest('[data-p-save]')){presentationEditing=false;save();render();return}
+      if(e.target.closest('[data-p-add-group]')){state.presentationGroups.push({name:`Grupo ${state.presentationGroups.length+1}`,date:'',sectors:[]});save();render();return}
+      if(e.target.closest('[data-p-add-sector]')){const gi=+e.target.closest('[data-p-add-sector]').dataset.pAddSector;const g=state.presentationGroups[gi];const last=g.sectors.reduce((m,x)=>{const t=(x.end||'').split(':').map(Number);return t.length===2?Math.max(m,t[0]*60+t[1]):m},570);const fmt=n=>`${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;g.sectors.push({name:'Novo setor',start:fmt(last),end:fmt(last+15)});save();render();return}
+      if(e.target.closest('[data-p-delete-group]')){const gi=+e.target.closest('[data-p-delete-group]').dataset.pDeleteGroup;if(confirm(`Excluir ${state.presentationGroups[gi].name} e seus setores?`)){state.presentationGroups.splice(gi,1);save();render()}return}
+      if(e.target.closest('[data-p-delete-sector]')){const [gi,si]=e.target.closest('[data-p-delete-sector]').dataset.pDeleteSector.split(':').map(Number);state.presentationGroups[gi].sectors.splice(si,1);save();render();return}
       if(e.target.dataset.delMonth!==undefined){state.months.splice(+e.target.dataset.delMonth,1);syncDirectorMonths();renderEditors();render()}
       if(e.target.dataset.delUnit!==undefined){state.units.splice(+e.target.dataset.delUnit,1);renderEditors();render()}
       if(e.target.dataset.delDirector!==undefined){state.directors.splice(+e.target.dataset.delDirector,1);renderEditors();render()}
@@ -389,6 +402,19 @@
       if(e.target.dataset.psUp){const [gi,si]=e.target.dataset.psUp.split(':').map(Number);if(si>0){const a=state.presentationGroups[gi].sectors;[a[si-1],a[si]]=[a[si],a[si-1]];renderEditors();render()}}
       if(e.target.dataset.psDown){const [gi,si]=e.target.dataset.psDown.split(':').map(Number);const a=state.presentationGroups[gi].sectors;if(si<a.length-1){[a[si+1],a[si]]=[a[si],a[si+1]];renderEditors();render()}}
     });
+    dashboard.addEventListener('input',e=>{
+      const d=e.target.dataset;
+      if(d.pTitle!==undefined){state.presentationTitle=e.target.value;save();return}
+      if(d.pSubtitle!==undefined){state.presentationSubtitle=e.target.value;save();return}
+      if(d.pGroupName!==undefined){state.presentationGroups[+d.pGroupName].name=e.target.value;save();return}
+      if(d.pGroupDate!==undefined){state.presentationGroups[+d.pGroupDate].date=e.target.value;save();return}
+      for(const key of ['pSectorName','pSectorStart','pSectorEnd'])if(d[key]!==undefined){const [gi,si]=d[key].split(':').map(Number);const field=key==='pSectorName'?'name':key==='pSectorStart'?'start':'end';state.presentationGroups[gi].sectors[si][field]=e.target.value;save();return}
+    });
+    let presentationDrag=null;
+    dashboard.addEventListener('dragstart',e=>{const h=e.target.closest('[data-drag-group],[data-drag-sector]');if(!h||!presentationEditing)return;presentationDrag=h.dataset.dragGroup!==undefined?{type:'group',from:+h.dataset.dragGroup}:{type:'sector',from:h.dataset.dragSector};e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','presentation-item');h.closest('.presentation-group-card,.presentation-row')?.classList.add('is-dragging')});
+    dashboard.addEventListener('dragover',e=>{if(!presentationDrag)return;const target=presentationDrag.type==='group'?e.target.closest('[data-p-group]'):e.target.closest('[data-p-sector]');if(target)e.preventDefault()});
+    dashboard.addEventListener('drop',e=>{if(!presentationDrag)return;const target=presentationDrag.type==='group'?e.target.closest('[data-p-group]'):e.target.closest('[data-p-sector]');if(!target)return;e.preventDefault();if(presentationDrag.type==='group'){const from=presentationDrag.from,to=+target.dataset.pGroup;if(from!==to){const item=state.presentationGroups.splice(from,1)[0];state.presentationGroups.splice(from<to?to-1:to,0,item)}}else{const [fg,fs]=presentationDrag.from.split(':').map(Number),[tg,ts]=target.dataset.pSector.split(':').map(Number);if(fg!==tg){const item=state.presentationGroups[fg].sectors.splice(fs,1)[0];state.presentationGroups[tg].sectors.splice(ts,0,item)}else if(fs!==ts){const a=state.presentationGroups[fg].sectors;const item=a.splice(fs,1)[0];a.splice(fs<ts?ts-1:ts,0,item)}}presentationDrag=null;save();render()});
+    dashboard.addEventListener('dragend',()=>{presentationDrag=null;dashboard.querySelectorAll('.is-dragging').forEach(x=>x.classList.remove('is-dragging'))});
     addMonth.onclick=()=>{state.months.push({name:'Novo mês',rl:0,rp:0,ca:0,pd:0});syncDirectorMonths();renderEditors();render()};
     addUnit.onclick=()=>{state.units.push({name:'Nova unidade',planned:0,realized:0});renderEditors();render()};
     addDirector.onclick=()=>{state.directors.push({name:'Nova diretoria',months:state.months.map(m=>({name:m.name,rl:0,rp:0,ca:0,pd:0}))});renderEditors();render()};
@@ -397,6 +423,12 @@
     document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
       view=b.dataset.view;
       if(view==='apresentacao')presentationEditing=false;
+      else {
+        document.body.classList.remove('sidebar-collapsed');
+        const stored=parseInt(localStorage.getItem('dashboardEditorWidth')||'560',10);
+        const width=(stored>=420&&stored<=800)?stored:560;
+        document.getElementById('app').style.gridTemplateColumns=`${width}px minmax(0,1fr)`;
+      }
       document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));
       renderPresentationControls();
       render();
@@ -404,6 +436,7 @@
     presentation.onclick=()=>{document.body.classList.add('presentation');const b=document.createElement('button');b.className='presentation-exit';b.textContent='Sair da apresentação';b.onclick=()=>{document.body.classList.remove('presentation');b.remove()};document.body.appendChild(b)};
     exportExcel.onclick=exportExcelFile;
     printReport.onclick=()=>{
+      if(view==='apresentacao'&&presentationEditing){alert('Salve a edição antes de imprimir.');return;}
       if(view==='apresentacao'){
         const errors=[];
         state.presentationGroups.forEach((g,gi)=>{

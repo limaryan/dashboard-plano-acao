@@ -56,3 +56,20 @@ Esses números são usados como conferência da correção; não são valores fi
 - A Apresentação de Resultados passa a usar a largura disponível.
 - Grade 2x4 com alturas automáticas por conteúdo, sem ocultar setores.
 - Impressão/PDF sem altura A4 fixa com corte forçado.
+
+
+## V6.9 — Editor integrado da Apresentação de Resultados
+
+A Apresentação de Resultados agora possui edição diretamente nos cartões, sem abrir a barra lateral.
+
+- Use **Editar** no cabeçalho para ativar a edição integrada.
+- Edite título, subtítulo, nome e data dos grupos, nome dos setores e horários.
+- Arraste a alça (⠿) do cabeçalho para reorganizar grupos.
+- Arraste a alça de cada setor para reorganizar setores no mesmo grupo ou movê-los para outro grupo.
+- Use **+ Adicionar grupo** e **+ Adicionar setor** para criar itens.
+- Salve para voltar à visualização normal.
+- PNG e impressão ficam disponíveis no modo de visualização, depois de salvar.
+
+A edição integrada substitui a barra lateral apenas na página Apresentação de Resultados. Os demais módulos continuam usando a barra lateral original. As alterações são salvas no armazenamento local do navegador.
+
+Atenção: a reorganização de grupos altera a ordem de exibição, sem alterar as datas ou os setores pertencentes a cada grupo.
