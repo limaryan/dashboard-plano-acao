@@ -134,19 +134,19 @@ body.printing #editor,body.printing .sidebar-open,body.printing .presentation-ex
 .automatic-actions button{border:0;border-radius:8px;padding:9px 11px;background:#eaf0f8;color:var(--navy);font-weight:700;cursor:pointer}
 .automatic-report{background:var(--bg);min-height:100%;padding-bottom:28px}
 .automatic-report .hero{background:var(--imip-green)}
-.automatic-summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) 1.25fr;gap:12px}
+.automatic-summary{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) 1.25fr;gap:12px}
 .auto-kpi{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .auto-kpi span,.auto-execution>span{font-size:11px;font-weight:900;color:var(--muted);margin-bottom:8px}
 .auto-kpi b{font-size:40px;line-height:1}
-.auto-kpi.green b,.green-text{color:var(--green)!important}.auto-kpi.blue b,.blue-text{color:var(--blue)!important}.auto-kpi.red b,.red-text{color:var(--red)!important}.auto-kpi.yellow b,.yellow-text{color:var(--yellow)!important}
+.auto-kpi.green b,.green-text{color:var(--green)!important}.auto-kpi.blue b,.blue-text{color:var(--blue)!important}.auto-kpi.red b,.red-text{color:var(--red)!important}.auto-kpi.yellow b,.yellow-text{color:var(--yellow)!important}.auto-kpi.orange b,.orange-text{color:#c56a16!important}
 .auto-execution{min-height:150px;display:flex;align-items:center;justify-content:center;gap:10px;flex-direction:column;text-align:center}
 .auto-execution .donut{width:115px;height:115px}.auto-execution .donut:after{inset:18px}.auto-execution .donut-center b{font-size:25px}
 .automatic-super-table,.automatic-detail{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden}
-.auto-table-row{display:grid;grid-template-columns:1.8fr repeat(6,minmax(70px,.75fr));gap:6px;align-items:center;padding:9px 10px;border-top:1px solid #e8edf3;font-size:11px}
+.auto-table-row{display:grid;grid-template-columns:1.8fr repeat(7,minmax(70px,.75fr));gap:6px;align-items:center;padding:9px 10px;border-top:1px solid #e8edf3;font-size:11px}
 .auto-table-row:first-child{border-top:0}.auto-table-head{background:#eef3f8;color:var(--navy);font-size:9px;font-weight:900;border-top:0}.auto-detail .auto-table-row{grid-template-columns:80px 1.8fr 95px 110px 95px 120px}.auto-detail{max-height:430px;overflow:auto}.auto-detail .auto-table-row:not(.auto-table-head):hover{background:#f8fafc}.auto-detail-count{float:right;font-size:11px;color:var(--muted);font-weight:700}.auto-note{margin-top:10px;line-height:1.5}
 .automatic-audit{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:#f8fafc;color:var(--muted);font-size:11px}.automatic-audit>b{color:var(--navy);margin-right:4px}.automatic-audit span{padding:5px 8px;border-radius:7px;background:#fff;border:1px solid #e4eaf1}.automatic-audit .audit-ok{color:var(--green);font-weight:900}.automatic-audit .audit-warn{color:#9a6700;font-weight:900;background:#fff8df;border-color:#f0d98a}
-@media(max-width:1250px){.automatic-summary{grid-template-columns:repeat(3,1fr)}.auto-table-row{grid-template-columns:1.6fr repeat(6,minmax(60px,.75fr))}}
-@media(max-width:800px){.automatic-filters{grid-template-columns:1fr}.automatic-summary{grid-template-columns:repeat(2,1fr)}.automatic-report .content{padding:14px}.automatic-super-table,.automatic-detail{min-width:760px}.automatic-detail{overflow-x:auto}.auto-table-row{grid-template-columns:150px repeat(6,85px)}.auto-detail .auto-table-row{grid-template-columns:80px 180px 95px 110px 95px 120px}}
+@media(max-width:1250px){.automatic-summary{grid-template-columns:repeat(3,1fr)}.auto-table-row{grid-template-columns:1.6fr repeat(7,minmax(60px,.75fr))}}
+@media(max-width:800px){.automatic-filters{grid-template-columns:1fr}.automatic-summary{grid-template-columns:repeat(2,1fr)}.automatic-report .content{padding:14px}.automatic-super-table,.automatic-detail{min-width:760px}.automatic-detail{overflow-x:auto}.auto-table-row{grid-template-columns:150px repeat(7,85px)}.auto-detail .auto-table-row{grid-template-columns:80px 180px 95px 110px 95px 120px}}
 @media print{
   body:has(.automatic-report){overflow:visible;background:#fff}
   body:has(.automatic-report) #app{display:block;height:auto;overflow:visible}

@@ -73,3 +73,7 @@ A Apresentação de Resultados agora possui edição diretamente nos cartões, s
 A edição integrada substitui a barra lateral apenas na página Apresentação de Resultados. Os demais módulos continuam usando a barra lateral original. As alterações são salvas no armazenamento local do navegador.
 
 Atenção: a reorganização de grupos altera a ordem de exibição, sem alterar as datas ou os setores pertencentes a cada grupo.
+
+
+## Atualização V6.9.1
+O módulo Teste previstos agora separa realizadas no prazo e realizadas após o prazo. O total realizado e o percentual de execução incluem ambas as categorias; a comparação utiliza a Data Real e o Prazo original.
