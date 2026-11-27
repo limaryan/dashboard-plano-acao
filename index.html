@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Dashboard Plano de Ação — V6.9</title>
+  <title>Dashboard Plano de Ação — V7.0 Beta</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -17,14 +17,23 @@
       <div class="editor-top-actions"><button id="darkModePages" class="icon-btn page-dark-toggle" type="button" title="Modo noturno das páginas" aria-label="Modo noturno das páginas">☾</button><button id="collapseSidebar" class="icon-btn" type="button" title="Recolher barra lateral" aria-label="Recolher barra lateral">☰</button></div>
     </div>
 
-    <div class="tabs">
-      <button data-view="mensal" class="active">Visão Geral</button>
-      <button data-view="consolidado">Consolidado</button>
-      <button data-view="sgdiretoria">SG por Diretoria</button>
-      <button data-view="custos">Ações com Custo</button>
-      <button data-view="apresentacao">Apresentação de Resultados</button>
-      <button data-view="testePrevistos">Teste previstos</button>
-    </div>
+    <nav class="dashboard-nav" aria-label="Navegação dos dashboards">
+      <details open class="nav-group"><summary>Dashboards</summary>
+        <button data-view="painelPrincipal" class="nav-item">Painel Principal</button>
+        <button data-view="mensal" class="nav-item">Visão Geral</button>
+        <button data-view="consolidado" class="nav-item">Consolidado</button>
+        <button data-view="sgdiretoria" class="nav-item">SG por Diretoria</button>
+        <button data-view="custos" class="nav-item">Ações com Custo</button>
+      </details>
+      <details open class="nav-group"><summary>Versões Beta</summary>
+        <button data-view="mensalBeta" class="nav-item">Visão Geral Beta</button>
+        <button data-view="consolidadoBeta" class="nav-item">Consolidado Beta</button>
+      </details>
+      <details open class="nav-group"><summary>Apresentação e análise</summary>
+        <button data-view="apresentacao" class="nav-item">Apresentação de Resultados</button>
+        <button data-view="testePrevistos" class="nav-item">Teste previstos</button>
+      </details>
+    </nav>
 
     <section id="commonHeaderEditor" class="editor-block">
       <div class="section-head"><h2>Cabeçalho</h2></div>
